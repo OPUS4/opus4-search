@@ -35,8 +35,8 @@ namespace OpusTest\Search;
 use InvalidArgumentException;
 use Opus\Search\Query;
 use OpusTest\Search\TestAsset\TestCase;
-
 use PHPUnit\Framework\Attributes\DataProvider;
+
 use function array_merge;
 use function preg_replace;
 
