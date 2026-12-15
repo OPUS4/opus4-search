@@ -39,6 +39,7 @@ use Opus\Search\QueryFactory;
 use Opus\Search\Service;
 use Opus\Search\Solr\Solarium\Adapter;
 use OpusTest\Search\TestAsset\DocumentBasedTestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 class AdapterIndexingTest extends DocumentBasedTestCase
 {
@@ -54,18 +55,14 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         Service::selectIndexingService('disfunct');
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemoveAllDocuments()
     {
         $service = Service::selectIndexingService(null, 'solr');
         $service->removeAllDocumentsFromIndex();
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingArticleWithoutFiles()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -75,9 +72,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingBookWithoutFiles()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -87,9 +82,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingArticleWithPublicFile()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -101,9 +94,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingArticleWithPublicFiles()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -116,9 +107,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingArticleWithHiddenFile()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -130,9 +119,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingArticleWithHiddenFiles()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -145,9 +132,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingArticleWithMixedFiles()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -162,9 +147,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingIndexedArticle()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -176,9 +159,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingIndexedArticleById()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -190,9 +171,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndexById($doc->getId());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingIndexedArticleTwiceFails()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -205,9 +184,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingIndexedArticleByIdTwiceFails()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -220,9 +197,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndexById($doc->getId());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testMixedRemovingIndexedArticleTwiceFails()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -235,9 +210,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndexById($doc->getId());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testMixedRemovingIndexedArticleTwiceFailsAgain()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -250,9 +223,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingNonIndexedArticleFails()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -262,9 +233,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndex($doc);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingNonIndexedArticleByIdFails()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -274,9 +243,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndexById($doc->getId());
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testIndexingMultipleDocument()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -289,9 +256,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->addDocumentsToIndex([$docA, $docB, $docC, $docD]);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testRemovingMultipleIndexedDocuments()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -305,9 +270,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndex([$docA, $docB, $docC, $docD]);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testMultiplyRemovingMultipleIndexedDocumentsFails()
     {
         $service = Service::selectIndexingService(null, 'solr');
@@ -322,9 +285,7 @@ class AdapterIndexingTest extends DocumentBasedTestCase
         $service->removeDocumentsFromIndex([$docA, $docB, $docC, $docD]);
     }
 
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testMultiplyRemovingMultipleIndexedDocumentsFailsAgain()
     {
         $service = Service::selectIndexingService(null, 'solr');

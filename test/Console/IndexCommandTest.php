@@ -34,6 +34,7 @@ namespace OpusTest\Search\Console;
 
 use Opus\Search\Console\IndexCommand;
 use OpusTest\Search\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use Symfony\Component\Console\Exception\InvalidOptionException;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -57,8 +58,8 @@ class IndexCommandTest extends TestCase
     /**
      * @param mixed $option
      * @param int   $blockSize
-     * @dataProvider blockSizeOptionProvider
      */
+    #[DataProvider('blockSizeOptionProvider')]
     public function testBlockSizeOption($option, $blockSize)
     {
         $command = new IndexCommand();
@@ -75,7 +76,6 @@ class IndexCommandTest extends TestCase
         $ref = new ReflectionClass(IndexCommand::class);
 
         $refBlockSize = $ref->getProperty('blockSize');
-        $refBlockSize->setAccessible(true);
 
         $this->assertEquals($blockSize, $refBlockSize->getValue($command));
     }
@@ -94,8 +94,8 @@ class IndexCommandTest extends TestCase
 
     /**
      * @param mixed $value
-     * @dataProvider invalidBlockSizeOptionProvider
      */
+    #[DataProvider('invalidBlockSizeOptionProvider')]
     public function testInvalidBlockSizeOption($value)
     {
         $command = new IndexCommand();

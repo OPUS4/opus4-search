@@ -35,14 +35,14 @@ use Opus\Common\Document;
 use Opus\Common\Job;
 use Opus\Search\Task\IndexOpusDocument;
 use OpusTest\Search\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 class IndexOpusDocumentTest extends TestCase
 {
     /**
      * Tests working on job.
-     *
-     * @doesNotPerformAssertions
      */
+    #[DoesNotPerformAssertions]
     public function testWork()
     {
         $document = Document::new();
