@@ -34,12 +34,11 @@ namespace OpusTest\Search\Solr\Solarium;
 
 use Opus\Search\Service;
 use OpusTest\Search\TestAsset\DocumentBasedTestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 
 class AdapterTest extends DocumentBasedTestCase
 {
-    /**
-     * @doesNotPerformAssertions
-     */
+    #[DoesNotPerformAssertions]
     public function testPing()
     {
         $service = Service::selectIndexingService(null, 'solr');

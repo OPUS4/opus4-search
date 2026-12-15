@@ -23,7 +23,7 @@
     "symfony/console": "*"
   },
   "require-dev": {
-    "phpunit/phpunit": "10.*",
+    "phpunit/phpunit": "*",
     "opus4-repo/codesniffer": "dev-laminas",
     "opus4-repo/framework": "dev-master as 4.11",
     "phpmd/phpmd": "@stable",

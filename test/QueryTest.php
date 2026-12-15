@@ -35,6 +35,7 @@ namespace OpusTest\Search;
 use InvalidArgumentException;
 use Opus\Search\Query;
 use OpusTest\Search\TestAsset\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function array_merge;
 use function preg_replace;
@@ -90,8 +91,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidScalarSettings
      */
+    #[DataProvider('provideValidScalarSettings')]
     public function testSupportingImplicitScalarSetterValid($value, $property, $method, $expecting)
     {
         $query              = new Query();
@@ -104,8 +105,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidScalarSettings
      */
+    #[DataProvider('provideValidScalarSettings')]
     public function testSupportingExplicitScalarSetterValid($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -121,8 +122,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidScalarSettings
      */
+    #[DataProvider('provideValidScalarSettings')]
     public function testSupportingScalarSetterMethodValid($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -135,8 +136,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidScalarSettings
      */
+    #[DataProvider('provideValidScalarSettings')]
     public function testSupportingExplicitScalarSetterValidRejectToAdd($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -149,8 +150,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidScalarSettings
      */
+    #[DataProvider('provideValidScalarSettings')]
     public function testSupportingScalarSetterMethodValidRejectToAdd($value, $property, $method, $expecting)
     {
         $method = preg_replace('/^set/', 'add', $method);
@@ -164,8 +165,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidScalarSettings
      */
+    #[DataProvider('provideInvalidScalarSettings')]
     public function testSupportingImplicitScalarSetterInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -177,8 +178,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidScalarSettings
      */
+    #[DataProvider('provideInvalidScalarSettings')]
     public function testSupportingExplicitScalarSetterInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -190,8 +191,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidScalarSettings
      */
+    #[DataProvider('provideInvalidScalarSettings')]
     public function testSupportingScalarSetterMethodInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -265,8 +266,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidFieldsSettings
      */
+    #[DataProvider('provideValidFieldsSettings')]
     public function testSupportingImplicitFieldsSetterValid($value, $property, $method, $expecting)
     {
         $query              = new Query();
@@ -279,8 +280,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidFieldsSettings
      */
+    #[DataProvider('provideValidFieldsSettings')]
     public function testSupportingExplicitFieldsSetterValid($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -296,8 +297,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidFieldsSettings
      */
+    #[DataProvider('provideValidFieldsSettings')]
     public function testSupportingFieldsSetterMethodValid($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -310,8 +311,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidFieldsSettings
      */
+    #[DataProvider('provideValidFieldsSettings')]
     public function testSupportingExplicitFieldsSetterValidAdding($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -325,8 +326,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidFieldsSettings
      */
+    #[DataProvider('provideValidFieldsSettings')]
     public function testSupportingFieldsSetterMethodValidAdding($value, $property, $method, $expecting)
     {
         $adder = preg_replace('/^set/', 'add', $method);
@@ -341,8 +342,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidFieldsSettings
      */
+    #[DataProvider('provideInvalidFieldsSettings')]
     public function testSupportingImplicitFieldsSetterInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -354,8 +355,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidFieldsSettings
      */
+    #[DataProvider('provideInvalidFieldsSettings')]
     public function testSupportingExplicitFieldsSetterInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -367,8 +368,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidFieldsSettings
      */
+    #[DataProvider('provideInvalidFieldsSettings')]
     public function testSupportingFieldsSetterMethodInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -432,8 +433,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidSortSettings
      */
+    #[DataProvider('provideValidSortSettings')]
     public function testSupportingImplicitSortSetterValid($value, $property, $method, $expecting)
     {
         $query              = new Query();
@@ -446,8 +447,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidSortSettings
      */
+    #[DataProvider('provideValidSortSettings')]
     public function testSupportingExplicitSortSetterValid($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -463,8 +464,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidSortSettings
      */
+    #[DataProvider('provideValidSortSettings')]
     public function testSupportingSortSetterMethodValid($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -477,8 +478,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidSortSettings
      */
+    #[DataProvider('provideValidSortSettings')]
     public function testSupportingExplicitSortSetterValidAdding($value, $property, $method, $expecting)
     {
         $query = new Query();
@@ -492,8 +493,8 @@ class QueryTest extends TestCase
      * @param string $property
      * @param string $method
      * @param string $expecting
-     * @dataProvider provideValidSortSettings
      */
+    #[DataProvider('provideValidSortSettings')]
     public function testSupportingSortSetterMethodValidAdding($value, $property, $method, $expecting)
     {
         $adder = preg_replace('/^set/', 'add', $method);
@@ -508,8 +509,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidSortSettings
      */
+    #[DataProvider('provideInvalidSortSettings')]
     public function testSupportingImplicitSortSetterInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -521,8 +522,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidSortSettings
      */
+    #[DataProvider('provideInvalidSortSettings')]
     public function testSupportingExplicitSortSetterInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -534,8 +535,8 @@ class QueryTest extends TestCase
      * @param string $value
      * @param string $property
      * @param string $method
-     * @dataProvider provideInvalidSortSettings
      */
+    #[DataProvider('provideInvalidSortSettings')]
     public function testSupportingSortSetterMethodInvalid($value, $property, $method)
     {
         $query = new Query();
@@ -603,8 +604,8 @@ class QueryTest extends TestCase
      * @param string $dir
      * @param bool   $reset
      * @param string $expected
-     * @dataProvider provideValidAddSortSettings
      */
+    #[DataProvider('provideValidAddSortSettings')]
     public function testSupportingAddingSortValid($fields, $dir, $reset, $expected)
     {
         $params = new Query();
@@ -618,8 +619,8 @@ class QueryTest extends TestCase
      * @param array  $fields
      * @param string $dir
      * @param bool   $reset
-     * @dataProvider provideInvalidAddSortSettings
      */
+    #[DataProvider('provideInvalidAddSortSettings')]
     public function testSupportingAddingSortInvalid($fields, $dir, $reset)
     {
         $params = new Query();
