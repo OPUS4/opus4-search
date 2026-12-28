@@ -31,6 +31,7 @@
 
 namespace OpusTest\Search\Util;
 
+use Opus\Search\SearchException;
 use Opus\Search\Util\Query;
 use OpusTest\Search\TestAsset\TestCase;
 
@@ -102,5 +103,59 @@ class QueryTest extends TestCase
         $this->assertEquals('TeSt', $query->lowercaseWildcardQuery('TeSt'));
         $this->assertEquals('te?t', $query->lowercaseWildcardQuery('TE?t'));
         $this->assertEquals('test*', $query->lowercaseWildcardQuery('TeSt*'));
+    }
+
+    public function testAddFilterQueryHasFulltextAcceptsBooleanValues()
+    {
+        $values = [
+            'true'     => 'has_fulltext:true',
+            'false'    => 'has_fulltext:false',
+            'TRUE'     => 'has_fulltext:TRUE',
+            'False'    => 'has_fulltext:False',
+            " true \n" => 'has_fulltext:true',
+        ];
+
+        foreach ($values as $value => $expected) {
+            $query = new Query();
+            $query->addFilterQuery('has_fulltext', $value);
+
+            $this->assertSame([$expected], $query->getFilterQueries());
+        }
+    }
+
+    public function testAddFilterQueryHasFulltextRejectsInvalidValues()
+    {
+        $values = [
+            '',
+            '*',
+            '1',
+            'yes',
+            'true OR *:*',
+            'true OR server_state:unpublished',
+            "false\nOR server_state:unpublished",
+            'true _query_:"{!lucene}*:*"',
+        ];
+
+        foreach ($values as $value) {
+            $query     = new Query();
+            $exception = null;
+
+            try {
+                $query->addFilterQuery('has_fulltext', $value);
+            } catch (SearchException $e) {
+                $exception = $e;
+            }
+
+            $this->assertNotNull($exception, "Value '$value' should have been rejected.");
+            $this->assertSame([], $query->getFilterQueries(), "Value '$value' must not be added as filter query.");
+        }
+    }
+
+    public function testAddFilterQueryUsesRawQueryParserForOtherFields()
+    {
+        $query = new Query();
+        $query->addFilterQuery('server_state', 'published OR *:*');
+
+        $this->assertSame(['{!raw f=server_state}published OR *:*'], $query->getFilterQueries());
     }
 }
