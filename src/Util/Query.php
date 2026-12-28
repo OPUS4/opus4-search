@@ -283,11 +283,17 @@ class Query
     /**
      * @param string $filterField The field that should be used in a filter query.
      * @param string $filterValue The field value that should be used in a filter query.
+     * @throws SearchException If $filterValue is not a valid value for $filterField.
      */
     public function addFilterQuery($filterField, $filterValue)
     {
         if ($filterField === 'has_fulltext') {
-            $filterQuery = $filterField . ':' . $filterValue;
+            // has_fulltext is a Solr boolean field which cannot use the {!raw} query parser below
+            // an arbitrary filterValue would allow Solr query injection, therefore the value is restricted
+            if (!in_array(strtolower(trim($filterValue)), ['true', 'false'], true)) {
+                throw new SearchException("invalid value for has_fulltext filter: expected values are 'true' or 'false'");
+            }
+            $filterQuery = $filterField . ':' . trim($filterValue);
         } else {
             $filterQuery = '{!raw f=' . $filterField . '}' . $filterValue;
         }
