@@ -37,6 +37,7 @@ use Opus\Search\SearchException;
 use function array_key_exists;
 use function array_push;
 use function explode;
+use function in_array;
 use function preg_match_all;
 use function preg_replace;
 use function preg_split;
@@ -290,7 +291,7 @@ class Query
         if ($filterField === 'has_fulltext') {
             // has_fulltext is a Solr boolean field which cannot use the {!raw} query parser below
             // an arbitrary filterValue would allow Solr query injection, therefore the value is restricted
-            if (!in_array(strtolower(trim($filterValue)), ['true', 'false'], true)) {
+            if (! in_array(strtolower(trim($filterValue)), ['true', 'false'], true)) {
                 throw new SearchException("invalid value for has_fulltext filter: expected values are 'true' or 'false'");
             }
             $filterQuery = $filterField . ':' . trim($filterValue);
